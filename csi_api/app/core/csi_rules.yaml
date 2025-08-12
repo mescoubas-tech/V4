@@ -1,0 +1,241 @@
+rules:
+  - id: R001
+    category: "Autorisations"
+    title: "Absence d'autorisation d'exercice"
+    description: "L'entreprise doit détenir une autorisation d'exercice en cours de validité."
+    pattern: "(pas d'autorisation|absence d'autorisation|autorisation (expirée|périmée)|non valide)"
+    article: "CSI L612-9"
+    severity: "high"
+    weight: 1.0
+  - id: R005
+    category: "Autorisations"
+    title: "Autorisation d'exercice non disponible sur site"
+    description: "L'autorisation d'exercice n'est pas présentée ou consultable lors du contrôle."
+    pattern: "(autorisation.*(non présentée|introuvable|non fournie))"
+    article: "a_preciser"
+    severity: "medium"
+    weight: 0.9
+  - id: R006
+    category: "Autorisations"
+    title: "Agréments dirigeants manquants ou expirés"
+    description: "Le ou les dirigeants doivent disposer d'un agrément en cours de validité."
+    pattern: "(agr[ée]ment (dirigeant|gérant).*(manquant|expiré|non fourni))"
+    article: "a_preciser"
+    severity: "high"
+    weight: 1.0
+  - id: R002
+    category: "Salariés"
+    title: "Carte professionnelle du salarié manquante"
+    description: "Chaque agent doit disposer d'une carte professionnelle en cours de validité."
+    pattern: "(pas de carte professionnelle|carte (non valide|expirée)|absence de carte)"
+    article: "CSI L612-20"
+    severity: "high"
+    weight: 1.0
+  - id: R007
+    category: "Salariés"
+    title: "Demande de carte en cours sans justificatif"
+    description: "Agent invoquant une demande de carte en cours sans fournir d'accusé ou récépissé."
+    pattern: "(demande de carte.*en cours.*(sans|pas de).*(preuve|récépissé|accusé))"
+    article: "a_preciser"
+    severity: "medium"
+    weight: 0.9
+  - id: R008
+    category: "Salariés"
+    title: "Aptitude/formation initiale non justifiée"
+    description: "Absence de justificatif d’aptitude/formation conformément à l’activité."
+    pattern: "(absence|pas de).*(aptitude|formation initiale|titre).*"
+    article: "a_preciser"
+    severity: "high"
+    weight: 1.0
+  - id: R009
+    category: "Salariés"
+    title: "Formation continue/perfectionnement non à jour"
+    description: "Recyclage MAC/formation continue non réalisé ou non justifié."
+    pattern: "(MAC|recyclage|formation continue).*(non (fait|réalisé)|non justifi[ée]|en retard)"
+    article: "a_preciser"
+    severity: "medium"
+    weight: 0.9
+  - id: R010
+    category: "Sous-traitance"
+    title: "Sous-traitance non déclarée / opacité"
+    description: "Sous-traitance non portée à la connaissance du donneur d’ordre ou du CNAPS."
+    pattern: "(sous[- ]traitance).*(non (déclarée|signalée)|opacit[ée]|non transparente)"
+    article: "a_preciser"
+    severity: "high"
+    weight: 1.1
+  - id: R011
+    category: "Sous-traitance"
+    title: "Contrat de sous-traitance non communiqué"
+    description: "Contrat, avenant ou ordre de service de sous-traitance non fourni."
+    pattern: "(contrat|avenant|ordre de service).*(sous[- ]traitance).*(non fourni|introuvable|absent)"
+    article: "a_preciser"
+    severity: "medium"
+    weight: 0.9
+  - id: R012
+    category: "Sous-traitance"
+    title: "Non-conformité de l'objet du contrat"
+    description: "Prestations réalisées non conformes à l’objet contractuel."
+    pattern: "(prestations?).*(non conformes?|hors objet|non pr[ée]vues).*contrat"
+    article: "a_preciser"
+    severity: "medium"
+    weight: 0.9
+  - id: R003
+    category: "Tenue & Identification"
+    title: "Tenue et identification non conformes"
+    description: "Les agents doivent porter une tenue et des signes distinctifs conformes."
+    pattern: "(tenue non conforme|absence d'identification|badge manquant|logo non visible)"
+    article: "CSI R631-17"
+    severity: "medium"
+    weight: 1.0
+  - id: R013
+    category: "Tenue & Identification"
+    title: "Confusion avec forces publiques / insignes prohibés"
+    description: "Tenue, insignes ou mentions pouvant créer une confusion avec la force publique."
+    pattern: "(insigne|mention|tenue).*(assimilable|confusion).*(police|gendarmerie|douane)"
+    article: "a_preciser"
+    severity: "high"
+    weight: 1.1
+  - id: R014
+    category: "Tenue & Identification"
+    title: "Absence d’affichage obligatoire"
+    description: "Mentions légales et coordonnées de l’entreprise non affichées."
+    pattern: "(affichage obligatoire|mentions l[ée]gales).*(absent|manquant|non affich[ée])"
+    article: "a_preciser"
+    severity: "low"
+    weight: 0.7
+  - id: R004
+    category: "Social & Temps de travail"
+    title: "Registre du personnel incomplet"
+    description: "Le registre doit être tenu et mis à jour."
+    pattern: "(registre.*(incomplet|non tenu|non mis à jour))"
+    article: "Code du travail L1221-13"
+    severity: "medium"
+    weight: 0.8
+  - id: R015
+    category: "Social & Temps de travail"
+    title: "Plannings et pointages non concordants"
+    description: "Écarts injustifiés entre planning, feuilles d’heures et présence réelle."
+    pattern: "(planning|planing|feuilles? d'?heures|pointage).*(non concordants?|divergences|incoh[ée]rences)"
+    article: "a_preciser"
+    severity: "medium"
+    weight: 0.9
+  - id: R016
+    category: "Social & Temps de travail"
+    title: "Temps de repos / amplitudes non respectés"
+    description: "Repos quotidien/hebdo ou durées maximales non respectés."
+    pattern: "(repos (quotidien|hebdomadaire)|amplitude|dur[ée]e maximale).*(non respect[ée]|d[ée]pass[ée])"
+    article: "Code du travail (à préciser)"
+    severity: "high"
+    weight: 1.0
+  - id: R017
+    category: "Vidéosurveillance & Sûreté"
+    title: "Accès et conservation images non conformes"
+    description: "Procédures d’accès, traçabilité et durées de conservation des images non conformes."
+    pattern: "(vid[ée]osurveillance|CCTV|enregistrements?).*(conservation|acc[èe]s|tra[çc]abilit[ée]).*(non conformes?)"
+    article: "a_preciser"
+    severity: "high"
+    weight: 1.0
+  - id: R018
+    category: "Vidéosurveillance & Sûreté"
+    title: "Absence de consignes sûreté à jour"
+    description: "Consignes écrites, PCS ou procédures d’intervention non disponibles/à jour."
+    pattern: "(consignes?|proc[ée]dures?|PCS).*(absent|non (mis[es]?|mises) à jour|inadapt[ée]s?)"
+    article: "a_preciser"
+    severity: "medium"
+    weight: 0.9
+  - id: R019
+    category: "Armes & Moyens"
+    title: "Port/usage d’armes ou moyens prohibés"
+    description: "Port/usage d’armes ou matériels non autorisés pour l’activité exercée."
+    pattern: "(arme|matraque|lacrymogene|taser|flash[- ]ball).*(non autoris[ée]|prohib[ée])"
+    article: "a_preciser"
+    severity: "high"
+    weight: 1.2
+  - id: R020
+    category: "Armes & Moyens"
+    title: "Chien sans documents ou sans équipier maître"
+    description: "Preuve de dressage, identification, assurance ou EM non justifiée."
+    pattern: "(chien|ma[îi]tre[- ]chien).*(sans|pas de).*(certificat|assurance|identification|EM)"
+    article: "a_preciser"
+    severity: "medium"
+    weight: 0.9
+  - id: R021
+    category: "Social & Temps de travail"
+    title: "DPAE / contrats de travail non fournis"
+    description: "DPAE ou contrats non présentés pour les personnels contrôlés."
+    pattern: "(DPAE|d[ée]claration pr[ée]alable).*(non fournie|absente)|contrat de travail.*(non fourni|introuvable)"
+    article: "a_preciser"
+    severity: "high"
+    weight: 1.0
+  - id: R022
+    category: "Social & Temps de travail"
+    title: "Visites médicales non à jour"
+    description: "Visites d’information/prévention ou aptitudes médicales manquantes."
+    pattern: "(visite (m[ée]dicale|d'information)|aptitude m[ée]dicale).*(non (faite|à jour)|absente)"
+    article: "a_preciser"
+    severity: "medium"
+    weight: 0.9
+  - id: R023
+    category: "Social & Temps de travail"
+    title: "Non-respect SMIC / convention collective"
+    description: "Éléments laissant supposer une rémunération ou des primes non conformes."
+    pattern: "(SMIC|convention collective|prime).*(non respect[ée]|inf[ée]rieure|non appliqu[ée])"
+    article: "a_preciser"
+    severity: "high"
+    weight: 1.0
+  - id: R024
+    category: "Déontologie"
+    title: "Atteinte aux obligations déontologiques"
+    description: "Comportements contraires aux obligations de probité, dignité, loyauté."
+    pattern: "(d[ée]ontolog|probité|dignit[ée]|loyaut[ée]).*(manquement|atteinte|non respect)"
+    article: "a_preciser"
+    severity: "medium"
+    weight: 0.9
+  - id: R025
+    category: "Déontologie"
+    title: "Publicité ou offre trompeuse"
+    description: "Allégations pouvant induire en erreur sur l’étendue des missions/qualifications."
+    pattern: "(publicit[ée]|offre|site web).*(trompeuse|mensong[èe]re|de nature à induire en erreur)"
+    article: "a_preciser"
+    severity: "low"
+    weight: 0.7
+  - id: R026
+    category: "Site & Outils"
+    title: "Main courante / Ronde électronique non tenue"
+    description: "Main courante papier/logicielle ou système de ronde non tenue/accessible."
+    pattern: "(main courante|ronde (électronique)?).*(non tenue|absente|inaccessible|non remise)"
+    article: "a_preciser"
+    severity: "medium"
+    weight: 0.9
+  - id: R027
+    category: "Site & Outils"
+    title: "Matériels de communication défaillants"
+    description: "PTI, radios, téléphones ou PC sécurité indisponibles/défaillants."
+    pattern: "(PTI|radio|talkie|t[ée]l[ée]phone|PC s[ée]curit[ée]).*(d[ée]faillant|indisponible|non fonctionnel)"
+    article: "a_preciser"
+    severity: "medium"
+    weight: 0.8
+  - id: R028
+    category: "Données & SI"
+    title: "Accès SI et données clients non maîtrisés"
+    description: "Absence d’habilitations/traçabilité pour accès aux SI ou données clients."
+    pattern: "(acc[èe]s (SI|syst[èe]me)|donn[ée]es clients?).*(sans habilitation|sans tra[çc]abilit[ée]|partage non ma[îi]tris[ée])"
+    article: "a_preciser"
+    severity: "high"
+    weight: 1.0
+  - id: R029
+    category: "Données & SI"
+    title: "Archivage et conservation non conformes"
+    description: "Durées et modalités d’archivage des documents non respectées."
+    pattern: "(archivage|conservation).*(non conformes?|non respect[ée]s?)"
+    article: "a_preciser"
+    severity: "low"
+    weight: 0.7
+  - id: R030
+    category: "Périmètre & Mission"
+    title: "Périmètre de mission flou ou non validé"
+    description: "Ordre de mission/consignes absents ou périmètre non validé par le client."
+    pattern: "(ordre de mission|p[ée]rim[èe]tre|consignes).*(absent|non valid[ée]|flou|impr[ée]cis)"
+    article: "a_preciser"
+    severity: "medium"
+    weight: 0.9
